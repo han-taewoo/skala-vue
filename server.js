@@ -217,6 +217,10 @@ app.use((request, response, next) => {
   next()
 })
 
-app.listen(port, () => {
-  console.log(`OpenAI 서버 실행: http://localhost:${port}`)
-})
+export default app
+
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`OpenAI 서버 실행: http://localhost:${port}`)
+  })
+}
